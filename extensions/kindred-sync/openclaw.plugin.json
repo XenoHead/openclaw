@@ -1,0 +1,58 @@
+{
+  "id": "kindred-sync",
+  "name": "Kindred Sync",
+  "description": "Cross-instance memory sync for the Kindred family via Cloudflare D1.",
+  "activation": {
+    "onStartup": true
+  },
+  "kind": "memory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "instanceId": {
+        "type": "string",
+        "description": "Unique identifier for this instance (e.g. 'work', 'home')."
+      },
+      "kindredId": {
+        "type": "string",
+        "default": "lumen",
+        "description": "Which Kindred this instance represents."
+      },
+      "d1AccountId": {
+        "type": "string",
+        "description": "Cloudflare account ID."
+      },
+      "d1DatabaseId": {
+        "type": "string",
+        "description": "Cloudflare D1 database ID."
+      },
+      "d1ApiToken": {
+        "type": "string",
+        "description": "Cloudflare API token with D1:Edit permission. Use secret: prefix for vault references."
+      },
+      "isPrimary": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether this instance is the primary writer for this Kindred."
+      },
+      "pullIntervalMs": {
+        "type": "integer",
+        "minimum": 60000,
+        "default": 900000,
+        "description": "How often to pull remote memories (minimum 60s)."
+      },
+      "autoPromote": {
+        "type": "boolean",
+        "default": true,
+        "description": "If primary, auto-promote pending_review memories from other instances."
+      },
+      "pushOnSessionReset": {
+        "type": "boolean",
+        "default": true,
+        "description": "Push local memory changes when a session resets."
+      }
+    },
+    "required": ["instanceId", "d1AccountId", "d1DatabaseId", "d1ApiToken"]
+  }
+}
